@@ -14,4 +14,9 @@ class ClasseTest extends TestCase
         $classe = new Classe();
         $this->assertEquals(5, $classe->additionner(2, 3));
     }
+    public function testSoustraire(): void
+    {
+    $classe = new Classe();
+    $this->assertEquals(1, $classe->soustraire(3, 2));
+    }
 }
