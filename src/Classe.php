@@ -14,4 +14,8 @@ class Classe
    {
     return $a - $b;
    }
+   public function diviser(int $a, int $b): float
+   {
+    return $a / $b;
+   }
 }

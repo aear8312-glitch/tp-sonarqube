@@ -19,4 +19,10 @@ class ClasseTest extends TestCase
     $classe = new Classe();
     $this->assertEquals(1, $classe->soustraire(3, 2));
     }
+    public function testDiviser(): void
+    {
+        $classe = new Classe();
+        $this->assertEquals(5, $classe->diviser(10, 2));
+        $this->assertEquals(2.5, $classe->diviser(5, 2));
+    }
 }
