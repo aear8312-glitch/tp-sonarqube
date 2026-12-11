@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/vendor/autoload.php';
 
-use App\Stagiaire;
+use App\Classe;
 
-$stagiaire = new Stagiaire("Dupont", "Jean");
-
-echo "Bonjour " . $stagiaire->getNomComplet();
+$classe = new Classe();
+echo '2 + 3 = ' . $classe->additionner(2, 3) . PHP_EOL;

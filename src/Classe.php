@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App;
+
+class Classe
+{
+    public function additionner(int $a, int $b): int
+    {
+        return $a + $b;
+    }
+}

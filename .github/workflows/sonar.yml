@@ -1,36 +1,41 @@
-name: Analyse SonarQube
+name: SonarCloud Analysis
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+      - master
 
 jobs:
   sonarcloud:
+    name: Tests et analyse SonarCloud
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le code
+      - name: Recuperer le code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Installer PHP et Xdebug
+      - name: Installer PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           coverage: xdebug
 
-      - name: Installer les dépendances
-        run: composer install --no-interaction --prefer-dist
+      - name: Installer les dependances (Composer)
+        run: composer install --prefer-dist --no-progress
 
-      - name: Lancer les tests et créer le rapport de couverture
-        run: vendor/bin/phpunit --coverage-clover coverage.xml
+      - name: Lancer les tests PHPUnit
+        run: |
+          mkdir -p reports
+          ./vendor/bin/phpunit --log-junit reports/junit.xml --coverage-clover reports/coverage.xml
 
-      - name: Analyse SonarQube Cloud
-        uses: SonarSource/sonarqube-scan-action@v5.3.1
+      - name: Analyse SonarCloud
+        uses: SonarSource/sonarcloud-github-action@master
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.organization=aear8312-glitch
-            -Dsonar.projectKey=aear8312-glitch_tp-sonarqube

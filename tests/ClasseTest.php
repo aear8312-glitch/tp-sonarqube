@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests;
+
+use App\Classe;
+use PHPUnit\Framework\TestCase;
+
+class ClasseTest extends TestCase
+{
+    public function testAdditionner(): void
+    {
+        $classe = new Classe();
+        $this->assertEquals(5, $classe->additionner(2, 3));
+    }
+}
