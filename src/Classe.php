@@ -10,4 +10,8 @@ class Classe
     {
         return $a + $b;
     }
+    public function soustraire(int $a, int $b): int
+   {
+    return $a - $b;
+   }
 }
